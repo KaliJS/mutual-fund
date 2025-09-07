@@ -78,6 +78,62 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 sm:py-32">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20" />
+
+        {/* Animated gradient blobs */}
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full blur-3xl opacity-30 bg-gradient-to-tr from-blue-400 to-purple-400"
+          animate={{ x: [0, 30, 0], y: [0, -20, 0], rotate: [0, 15, 0] }}
+          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute top-1/3 -right-24 w-96 h-96 rounded-full blur-3xl opacity-25 bg-gradient-to-br from-indigo-400 to-cyan-400"
+          animate={{ x: [0, -40, 0], y: [0, 30, 0], rotate: [0, -10, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 left-1/4 w-72 h-72 rounded-full blur-3xl opacity-20 bg-gradient-to-tr from-fuchsia-400 to-violet-400"
+          animate={{ x: [0, 25, 0], y: [0, 20, 0] }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+        />
+
+        {/* Subtle grid overlay */}
+        <svg
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.10]"
+        >
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" />
+            </pattern>
+            <linearGradient id="gridTint" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#3b82f6" />
+              <stop offset="100%" stopColor="#8b5cf6" />
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" stroke="none" style={{ color: 'url(#gridTint)' as unknown as string }} />
+        </svg>
+
+        {/* Animated stock-like line */}
+        <motion.svg
+          aria-hidden
+          viewBox="0 0 1440 320"
+          className="pointer-events-none absolute bottom-0 left-0 w-[200%] max-w-none opacity-30 text-purple-500"
+          animate={{ x: [0, -200, 0] }}
+          transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+        >
+          <motion.path
+            d="M0,160 L80,170 L160,150 L240,200 L320,180 L400,220 L480,200 L560,230 L640,210 L720,250 L800,230 L880,270 L960,240 L1040,280 L1120,260 L1200,300 L1280,270 L1360,310 L1440,290"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 3, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
+          />
+        </motion.svg>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial="initial"

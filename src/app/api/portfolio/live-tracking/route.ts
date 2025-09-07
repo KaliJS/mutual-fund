@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminDb } from '@/lib/firebase-admin'
-import { indianMutualFundAPI } from '@/lib/indian-mf-api'
+import { freeMutualFundAPI } from '@/lib/free-mf-api'
 
 export async function GET(request: NextRequest) {
   try {
@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
         
         try {
           // Fetch real-time NAV
-          const currentFund = await indianMutualFundAPI.getFundBySchemeCode(portfolioData.schemeCode)
+          const currentFund = await freeMutualFundAPI.getFundBySchemeCode(portfolioData.schemeCode)
           const currentNAV = currentFund?.nav || portfolioData.averageNav
           
           // Calculate current values
@@ -158,7 +158,7 @@ export async function POST(request: NextRequest) {
       portfolioSnapshot.docs.forEach(async (doc: any) => {
         const portfolioData = doc.data()
         try {
-          const currentFund = await indianMutualFundAPI.getFundBySchemeCode(portfolioData.schemeCode)
+          const currentFund = await freeMutualFundAPI.getFundBySchemeCode(portfolioData.schemeCode)
           if (currentFund) {
             const currentValue = portfolioData.units * currentFund.nav
             const profitLoss = currentValue - portfolioData.investedAmount

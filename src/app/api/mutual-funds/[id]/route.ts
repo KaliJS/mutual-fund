@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { indianMutualFundAPI } from '@/lib/indian-mf-api'
+import { freeMutualFundAPI } from '@/lib/free-mf-api'
 
 // Mock detailed mutual fund data (fallback)
 const getMockFundDetails = (id: string) => {
@@ -101,12 +101,12 @@ export async function GET(
     let fund = null
     
     try {
-      console.log(`🔄 Fetching real-time data for fund: ${id}`)
-      const realTimeFund = await indianMutualFundAPI.getFundBySchemeCode(id)
+      console.log(`🔄 Fetching real-time data for fund (free): ${id}`)
+      const realTimeFund = await freeMutualFundAPI.getFundBySchemeCode(id)
       
       if (realTimeFund) {
         // Get historical data
-        const historicalData = await indianMutualFundAPI.getHistoricalData(id, '1y')
+        const historicalData = await freeMutualFundAPI.getHistoricalData(id)
         
         fund = {
           id: realTimeFund.schemeCode,

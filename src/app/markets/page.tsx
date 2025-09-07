@@ -21,8 +21,8 @@ import { formatCurrency, formatPercentage } from '@/lib/utils'
 import Navbar from '@/components/navbar'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { LoadingSpinner, ChartSkeleton } from '@/components/ui/loading'
-import { useIndianMarketData } from '@/hooks/useIndianMarketData'
-import type { MarketIndex } from '@/lib/indian-websocket'
+import { useMarketDataFree } from '@/hooks/useMarketDataFree'
+import type { MarketIndex } from '@/hooks/useMarketDataFree'
 import toast from 'react-hot-toast'
 
 interface TopPerformer {
@@ -34,7 +34,7 @@ interface TopPerformer {
 
 export default function MarketsPage() {
   const { user } = useAuth()
-  const { data: marketData, isConnected, isReconnecting, error, lastUpdate, reconnect, refresh } = useIndianMarketData()
+  const { data: marketData, isConnected, isReconnecting, error, lastUpdate, reconnect, refresh } = useMarketDataFree()
   const [topPerformers, setTopPerformers] = useState<TopPerformer[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -55,9 +55,9 @@ export default function MarketsPage() {
   // Debug function to test API
   const testAPI = async () => {
     try {
-      const { discoverIndianAPI } = await import('@/lib/api-discovery')
-      console.log('Starting API discovery...')
-      await discoverIndianAPI()
+      console.log('Testing free market endpoints...')
+      await fetch('/api/market/indices').then(r => r.json()).then(console.log)
+      await fetch('/api/market/trending').then(r => r.json()).then(console.log)
     } catch (error) {
       console.error('API discovery failed:', error)
     }
@@ -228,7 +228,7 @@ export default function MarketsPage() {
                             {Math.abs(index.change).toFixed(2)} ({formatPercentage(Math.abs(index.changePercentage))})
                           </div>
                           <p className="text-xs text-gray-400 mt-1">
-                            {index.lastUpdated.toLocaleTimeString()}
+                            {new Date(index.lastUpdated).toLocaleTimeString()}
                           </p>
                         </div>
                         <div className={`p-3 rounded-full ${index.change >= 0 ? 'bg-green-100' : 'bg-red-100'}`}>

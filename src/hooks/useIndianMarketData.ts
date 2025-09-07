@@ -6,7 +6,8 @@
 'use client'
 
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { indianMarketWebSocket, MarketDataUpdate } from '@/lib/indian-websocket'
+import { twelveMarketService } from '@/lib/twelve-websocket'
+import type { MarketDataUpdate } from '@/lib/twelve-websocket'
 
 export interface UseMarketDataReturn {
   data: MarketDataUpdate | null
@@ -47,9 +48,9 @@ export function useIndianMarketData(): UseMarketDataReturn {
     setIsReconnecting(true)
     setError(null)
     
-    indianMarketWebSocket.stop()
+    twelveMarketService.stop()
     setTimeout(() => {
-      indianMarketWebSocket.start()
+      twelveMarketService.start()
     }, 1000)
   }, [])
 
@@ -59,7 +60,7 @@ export function useIndianMarketData(): UseMarketDataReturn {
     setError(null)
     
     try {
-      await indianMarketWebSocket.refresh()
+      await twelveMarketService.refresh()
     } catch (err) {
       console.error('❌ Manual refresh failed:', err)
       setError(err instanceof Error ? err.message : 'Refresh failed')
@@ -71,7 +72,7 @@ export function useIndianMarketData(): UseMarketDataReturn {
     const checkConnection = () => {
       if (!mounted.current) return
       
-      const status = indianMarketWebSocket.getConnectionStatus()
+      const status = twelveMarketService.getConnectionStatus()
       
       if (!status.isConnected && status.reconnectAttempts > 0) {
         setIsReconnecting(true)
@@ -97,16 +98,16 @@ export function useIndianMarketData(): UseMarketDataReturn {
     hasStarted.current = true
     
     // Add listener
-    indianMarketWebSocket.addListener(handleMarketUpdate)
+    twelveMarketService.addListener(handleMarketUpdate)
     
     // Start the service
-    indianMarketWebSocket.start()
+    twelveMarketService.start()
     
     // Cleanup function
     return () => {
       console.log('🛑 Cleaning up Indian Market Data hook...')
       mounted.current = false
-      indianMarketWebSocket.removeListener(handleMarketUpdate)
+      twelveMarketService.removeListener(handleMarketUpdate)
       
       // Don't stop the service here as other components might be using it
       // The service manages its own lifecycle

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminDb } from '@/lib/firebase-admin'
-import { indianMutualFundAPI } from '@/lib/indian-mf-api'
+import { freeMutualFundAPI } from '@/lib/free-mf-api'
 
 // Cache for better performance
 let cachedFunds: any[] = []
@@ -163,8 +163,8 @@ export async function GET(request: NextRequest) {
         allFunds = cachedFunds
         console.log('✅ Using cached mutual fund data')
       } else {
-        console.log('🔄 Fetching fresh mutual fund data...')
-        const realTimeFunds = await indianMutualFundAPI.getAllFunds()
+        console.log('🔄 Fetching fresh mutual fund data (free sources)...')
+        const realTimeFunds = await freeMutualFundAPI.getAllFunds()
         
         if (realTimeFunds.length > 0) {
           // Transform real-time data to our format
