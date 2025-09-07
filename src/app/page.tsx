@@ -116,24 +116,19 @@ export default function HomePage() {
           <rect width="100%" height="100%" fill="url(#grid)" stroke="none" style={{ color: 'url(#gridTint)' as unknown as string }} />
         </svg>
 
-        {/* Animated stock-like line */}
-        <motion.svg
+        {/* Ambient aurora ribbons */}
+        <motion.div
           aria-hidden
-          viewBox="0 0 1440 320"
-          className="pointer-events-none absolute bottom-0 left-0 w-[200%] max-w-none opacity-30 text-purple-500"
-          animate={{ x: [0, -200, 0] }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-        >
-          <motion.path
-            d="M0,160 L80,170 L160,150 L240,200 L320,180 L400,220 L480,200 L560,230 L640,210 L720,250 L800,230 L880,270 L960,240 L1040,280 L1120,260 L1200,300 L1280,270 L1360,310 L1440,290"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 3, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
-          />
-        </motion.svg>
+          className="pointer-events-none absolute bottom-[-10%] left-[-20%] h-64 w-[140%] rotate-[-8deg] bg-gradient-to-r from-blue-500/20 via-cyan-400/20 to-purple-500/20 blur-2xl"
+          animate={{ x: ['0%', '-5%', '0%'] }}
+          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute bottom-[-18%] left-[-10%] h-72 w-[150%] rotate-[10deg] bg-gradient-to-r from-indigo-500/15 via-fuchsia-400/15 to-violet-500/15 blur-3xl"
+          animate={{ x: ['0%', '6%', '0%'] }}
+          transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+        />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial="initial"
